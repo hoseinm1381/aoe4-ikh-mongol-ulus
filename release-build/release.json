@@ -1,0 +1,30 @@
+{
+  "id": "ikh_mongol_ulus",
+  "mod_key": "ikh_mongol_ulus_garrison",
+  "version": "0.1.14",
+  "date": "2026-12-24",
+  "owner": "f214ed563f93483dab8bc43819376cf6",
+  "base": {
+    "name": "ikh_mongol_ulus-0.1.13.zip",
+    "version": "0.1.13",
+    "tag": "ikh_mongol_ulus-v0.1.13",
+    "zip": "95052aee8b8c862bb8eaa4278f8501e879196a3ea96d6b627b8dd70af255c504",
+    "sga": "27769e200613081a3d8c3032bb6594cc1fa784be826aaca11989670f2cd4fec5"
+  },
+  "simulation": "scar/garrison/ikh_mongol_ulus/dispatcher.scar",
+  "members": {
+    "garrison/civilizations.json": "71fce3ef9a8513a18b6812b45b52868df0a3cf2c671c703fc6d86dca8a15ccdb",
+    "scar/garrison/ikh_mongol_ulus/dispatcher.scar": "e0bdb70dbf2cb800f852f84da38d15ed278ad530624b30c28462d87c292570af",
+    "ui/icons/garrison/ikh_mongol_ulus/presentation/flag_list_small.rrtex": "587c628ea0eeac3091b0dad8caa50b521b425af10279685e4681f2f6559f75ea",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_background.rrtex": "6c47a84da65014b6aeda0b383c0581955e40eb14d2272ba75a03eac9ce4ef0ce",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_fade.rrtex": "f8d2597f054feaf13f0528b3ea1672324cf2028b391d421ea974245751a22e95",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_list.rrtex": "525cdf002aa55dcc21c98c1bf92b10b542ee167f0437221d05c5106b561b5438",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_list_small.rrtex": "fae242d9972cc9a1ecdc2b4a20d7b916bb5082489df9a937d798562fc5c06e91",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_loading.rrtex": "ea4b31b6ace60309ca84cfa0008458bf2d7d6f1356aca7dc89d31bbaeef50190",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_mastery.rrtex": "41aea52afaad04f4ce8c9492d647e3b3b248f4831bae32be87adf1839c3f6d91",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_pattern.rrtex": "6342548c1e45ac484e424735bc7a51701dbbea2ad2b7ca2d92a45836325d97bb",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_secondary.rrtex": "e84b7f6e580911869631b543a4c5497da2d08442ce943d0d8c39c7065827b683",
+    "ui/images/garrison/ikh_mongol_ulus/presentation/flag_secondary_small.rrtex": "9776bfc04b822d5f08d2b20eda723c893edd839f4a42a47c0a4ca5b4d8c9e7b2"
+  },
+  "changes": "Orders simultaneous cart transformations by entity ID and passes a world position to deployment. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile."
+}
