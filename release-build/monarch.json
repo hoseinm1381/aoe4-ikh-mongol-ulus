@@ -1,0 +1,19 @@
+{
+  "version": "0.1.16",
+  "date": "2026-12-24",
+  "changes": "Give the Dominion Monarch its own squad and leave the starting Khan unchanged.",
+  "base": {
+    "name": "ikh_mongol_ulus-0.1.15.zip",
+    "version": "0.1.15",
+    "zip": "cf9e031c22bbbfb5c43ccf6a54fec83ce7f3b72433e5c1725c4db0edd01ab729",
+    "sga": "4afcbe2cd509a1dafb9a3f35688c500c2b7a63be27fc3cb1beb48c05fceaf544"
+  },
+  "dispatcher": {
+    "member": "scar/garrison/ikh_mongol_ulus/dispatcher.scar",
+    "sha256": "9725691c2961928683c0d8794b3e34ae6e590f5701984582a70e3f564c62c9b4"
+  },
+  "members": {
+    "scar/garrison/ikh_mongol_ulus/dispatcher.scar": "a67073339ac38e91dd86f83bd31a18c13bd2ae6ff51c122186b470515fbb3406",
+    "garrison/civilizations.json": "18b2c653ea4a622235998faa928e41548de630cfa56459b8fbefa0668caccd3a"
+  }
+}
