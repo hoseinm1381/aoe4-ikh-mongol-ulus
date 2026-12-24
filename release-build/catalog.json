@@ -1,0 +1,12 @@
+{
+  "version": "0.1.17",
+  "date": "2026-12-24",
+  "changes": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged.",
+  "base": {
+    "name": "ikh_mongol_ulus-0.1.16.zip",
+    "version": "0.1.16",
+    "zip": "9711d13503cfcd7ce36fcc05f16a7d590f8ad79e73e21be1d451f31ecf487657",
+    "sga": "a13247b5eaa424f46fabd647cc70d306d791e1b1ba95a5ddf5a2df56addeb63c"
+  },
+  "cover_sha256": "229f6d77309215080ccd6ea8d74c9f4e1c298bb88994dda1b7a43b816c24e50f"
+}
