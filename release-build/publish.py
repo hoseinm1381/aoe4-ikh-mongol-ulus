@@ -58,7 +58,7 @@ def main():
     selection_path = f"repos/{repo}/contents/garrison-publish.json"
     item = json.loads(gh("api", selection_path + "?ref=main"))
     selection = json.loads(base64.b64decode(item["content"]))
-    offer = selection["mods"][RECIPE["mod_key"]]
+    offer = selection["mods"][RECIPE["id"]]
     require((offer["version"], offer["sha256"]) == (base["version"], base["zip"])
             or offer["version"] == version, "Catalog has moved; review the release")
     gh("release", "download", base_tag, "--repo", repo, "--pattern", base["name"])
