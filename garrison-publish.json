@@ -1,14 +1,14 @@
 {
   "mods": {
     "ikh_mongol_ulus": {
-      "sha256": "c05bac47380d496ae8a91ccd299722a7910e7142a836bf351d15b18cf0d26c14",
+      "sha256": "cf9e031c22bbbfb5c43ccf6a54fec83ce7f3b72433e5c1725c4db0edd01ab729",
       "tags": [
         "civilization",
         "mongols",
         "variant",
         "nomad"
       ],
-      "version": "0.1.14"
+      "version": "0.1.15"
     }
   },
   "schema": "garrison.publisher/v1"
