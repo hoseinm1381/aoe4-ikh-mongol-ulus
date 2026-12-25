@@ -1,19 +1,20 @@
 {
-  "version": "0.1.16",
-  "date": "2026-12-24",
-  "changes": "Give the Dominion Monarch its own squad and leave the starting Khan unchanged.",
+  "version": "0.1.18",
+  "date": "2026-12-25",
+  "changes": "Packing your starting Town Center now keeps it registered as a landmark, so moving it no longer causes an immediate defeat.",
+  "sga": "8fc54999f7c1c171b5ad08a72b0e0ecc0b2199fd72156ab94f98c722e7b8ed8e",
   "base": {
-    "name": "ikh_mongol_ulus-0.1.15.zip",
-    "version": "0.1.15",
-    "zip": "cf9e031c22bbbfb5c43ccf6a54fec83ce7f3b72433e5c1725c4db0edd01ab729",
-    "sga": "4afcbe2cd509a1dafb9a3f35688c500c2b7a63be27fc3cb1beb48c05fceaf544"
+    "name": "ikh_mongol_ulus-0.1.17.zip",
+    "version": "0.1.17",
+    "zip": "448344479450d8c01b1a2fe0038c86364990ebc69aa83ef71742a23c7977c7fd",
+    "sga": "a13247b5eaa424f46fabd647cc70d306d791e1b1ba95a5ddf5a2df56addeb63c"
   },
   "dispatcher": {
     "member": "scar/garrison/ikh_mongol_ulus/dispatcher.scar",
-    "sha256": "9725691c2961928683c0d8794b3e34ae6e590f5701984582a70e3f564c62c9b4"
+    "sha256": "a67073339ac38e91dd86f83bd31a18c13bd2ae6ff51c122186b470515fbb3406"
   },
   "members": {
-    "scar/garrison/ikh_mongol_ulus/dispatcher.scar": "a67073339ac38e91dd86f83bd31a18c13bd2ae6ff51c122186b470515fbb3406",
-    "garrison/civilizations.json": "18b2c653ea4a622235998faa928e41548de630cfa56459b8fbefa0668caccd3a"
+    "scar/garrison/ikh_mongol_ulus/dispatcher.scar": "4030198379373765f114f073b7dfa9a3b90e48c1a77e7834eaa79a35d6015a23",
+    "garrison/civilizations.json": "85cc3befaf2d497dda9863ba71490eb4b932f7da5e9249c0c5f33476110b8e67"
   }
 }

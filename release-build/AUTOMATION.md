@@ -12,8 +12,8 @@ the version, date, notes, `catalog-flag.webp` and its SHA-256. Run
 package locally. The builder keeps the released SGA byte for byte. It
 does not cook assets or install the archiver.
 
-For a Dominion update, advance `monarch.json` using the currently selected
-ZIP, matching script inputs and hashes. The workflow builds the pinned
+For a gameplay update, advance `monarch.json` using the currently selected
+ZIP, matching script inputs and hashes, including the verified output SGA. The workflow builds the pinned
 archiver for this path. The current cover travels with the base ZIP.
 
 Run `python -m unittest discover` from this folder before publishing. The

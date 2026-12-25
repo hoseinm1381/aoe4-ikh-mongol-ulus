@@ -1,4 +1,4 @@
-"""Build a Monarch correction on top of the selected public release."""
+"""Build the pinned gameplay update on top of the selected public release."""
 import argparse
 import hashlib
 import json
@@ -12,11 +12,21 @@ PATCH = json.loads((HERE / "monarch.json").read_bytes())
 DECLARATION = "garrison/civilizations.json"
 
 
+def fix_cart_lookup(data):
+    """Keep the packed landmark registered before the old entity is removed."""
+    old = (b'if type(Squad_EntityAt) == "function" and Squad_Count(cart) > 0 then\n'
+           b'            ce = Squad_EntityAt(cart, 0)')
+    new = (b'if type(Squad_GetFirstEntity) == "function" and Squad_Count(cart) > 0 then\n'
+           b'            ce = Squad_GetFirstEntity(cart)')
+    require(data.count(old) == 1, "Expected exactly one packed landmark lookup")
+    return data.replace(old, new)
+
+
 def patch_script(data):
-    marker = b"-- Dominion uses the existing Khan squad for this civilization."
-    require(hashlib.sha256(data).hexdigest() == PATCH["dispatcher"]["sha256"]
-            and data.count(marker) == 1, "Wrong dispatcher revision")
-    source = data.split(marker)[0] + (HERE / "dominion.scar").read_bytes()
+    require(hashlib.sha256(data).hexdigest() == PATCH["dispatcher"]["sha256"],
+            "Wrong dispatcher revision")
+    source = fix_cart_lookup(data)
+    require(source.endswith((HERE / "dominion.scar").read_bytes()), "Dominion lookup changed")
     expected = PATCH["members"][PATCH["dispatcher"]["member"]]
     require(hashlib.sha256(source).hexdigest() == expected, "Wrong patched script")
     return source
@@ -53,7 +63,8 @@ def assemble(tool, base, work):
         target = work / ("verified-" + Path(name).name)
         run(tool, "extract-member", result, name, target)
         require(digest(target) == PATCH["members"][name], "SGA readback failed")
-    manifest["members"][0]["sha256"] = digest(result)
+    require(digest(result) == PATCH["sga"], "Output archive differs from the tested build")
+    manifest["members"][0]["sha256"] = PATCH["sga"]
     return manifest, result
 
 

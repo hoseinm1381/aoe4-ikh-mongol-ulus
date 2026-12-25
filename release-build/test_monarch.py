@@ -7,6 +7,34 @@ import monarch
 
 
 class MonarchTests(unittest.TestCase):
+    cart_lookup = (b'if type(Squad_EntityAt) == "function" and Squad_Count(cart) > 0 then\n'
+                   b'            ce = Squad_EntityAt(cart, 0)')
+
+    def test_cart_lookup_is_unique_and_leaves_other_code_alone(self):
+        src = b'local ce = nil\n' + self.cart_lookup + b'\nend\nreturn ce'
+        fixed = monarch.fix_cart_lookup(src)
+        self.assertEqual(fixed, b'local ce = nil\n'
+                         b'if type(Squad_GetFirstEntity) == "function" and Squad_Count(cart) > 0 then\n'
+                         b'            ce = Squad_GetFirstEntity(cart)\nend\nreturn ce')
+        for bad in (fixed, src + src, b""):
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                monarch.fix_cart_lookup(bad)
+
+    @unittest.skipUnless(importlib.util.find_spec("lupa"), "Install lupa for the Lua 5.3 test")
+    def test_packed_entity_and_empty_cart(self):
+        from lupa.lua53 import LuaRuntime
+
+        lua = LuaRuntime()
+        lookup = monarch.fix_cart_lookup(self.cart_lookup).decode()
+        cart_entity = lua.execute("return function(cart)\nlocal ce = nil\n" + lookup +
+                                  "\nend\nreturn ce\nend")
+        lua.execute("function Squad_Count(cart) return #cart end")
+        cart = lua.table_from([42])
+        self.assertIsNone(cart_entity(cart))
+        lua.execute("function Squad_GetFirstEntity(cart) assert(#cart > 0) return cart[1] end")
+        self.assertIsNone(cart_entity(lua.table()))
+        self.assertEqual(cart_entity(cart), 42)
+
     def test_revision(self):
         with self.assertRaisesRegex(ValueError, "Wrong dispatcher revision"):
             monarch.patch_script(b"unrecognized dispatcher")
